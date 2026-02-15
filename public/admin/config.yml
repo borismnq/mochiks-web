@@ -1,0 +1,76 @@
+backend:
+  name: github
+  repo: REEMPLAZAR_CON_OWNER/REEMPLAZAR_CON_REPO
+  branch: main
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+locale: "es"
+
+collections:
+  - name: "paginas"
+    label: "Paginas"
+    files:
+      - file: "content/pages/inicio.md"
+        label: "Inicio"
+        name: "inicio"
+        fields:
+          - { label: "Titulo", name: "title", widget: "string" }
+          - { label: "Descripcion", name: "description", widget: "string" }
+          - { label: "Contenido", name: "body", widget: "markdown" }
+      - file: "content/pages/quienes-somos.md"
+        label: "Quienes somos"
+        name: "quienes_somos"
+        fields:
+          - { label: "Titulo", name: "title", widget: "string" }
+          - { label: "Descripcion", name: "description", widget: "string" }
+          - { label: "Contenido", name: "body", widget: "markdown" }
+      - file: "content/pages/territorios-y-cuerpos.md"
+        label: "Territorios y cuerpos"
+        name: "territorios_cuerpos"
+        fields:
+          - { label: "Titulo", name: "title", widget: "string" }
+          - { label: "Descripcion", name: "description", widget: "string" }
+          - { label: "Contenido", name: "body", widget: "markdown" }
+
+  - name: "eventos"
+    label: "Eventos"
+    folder: "content/eventos"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titulo", name: "title", widget: "string" }
+      - { label: "Resumen", name: "summary", widget: "text" }
+      - { label: "Fecha", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Lugar", name: "location", widget: "string" }
+      - { label: "Contenido", name: "body", widget: "markdown" }
+
+  - name: "social"
+    label: "Social"
+    files:
+      - file: "content/social/instagram.md"
+        label: "Instagram"
+        name: "instagram"
+        fields:
+          - { label: "Titulo", name: "title", widget: "string" }
+          - label: "Posts/Reels de Instagram"
+            name: "posts"
+            widget: "list"
+            summary: "{{fields.url}}"
+            field:
+              label: "URL"
+              name: "url"
+              widget: "string"
+      - file: "content/social/fondos.md"
+        label: "Fondos impactantes"
+        name: "fondos"
+        fields:
+          - { label: "Titulo", name: "title", widget: "string" }
+          - label: "Imagenes"
+            name: "images"
+            widget: "list"
+            summary: "{{fields.url}}"
+            field:
+              label: "URL o ruta local (/uploads/archivo.png)"
+              name: "url"
+              widget: "string"

@@ -1,0 +1,44 @@
+---
+type Props = {
+  posts: string[];
+};
+
+const { posts } = Astro.props;
+---
+
+<section class="container-site py-12">
+  <div class="mb-6 flex items-end justify-between gap-4">
+    <div>
+      <h2 class="text-3xl font-bold">Galeria desde Instagram</h2>
+      <p class="mt-2 max-w-2xl text-zinc-700">Actualizada con publicaciones reales de @moshikas.diversas.</p>
+    </div>
+    <a
+      href="https://www.instagram.com/moshikas.diversas/?hl=es"
+      target="_blank"
+      rel="noreferrer"
+      class="btn-secondary"
+    >
+      Ver perfil completo
+    </a>
+  </div>
+
+  {
+    posts.length ? (
+      <div class="instagram-grid">
+        {posts.map((post) => (
+          <iframe
+            title={`Publicacion de Instagram ${post}`}
+            src={`${post}embed`}
+            loading="lazy"
+            class="instagram-embed"
+            allowtransparency="true"
+          ></iframe>
+        ))}
+      </div>
+    ) : (
+      <div class="rounded-lg border border-dashed border-zinc-300 p-6 text-zinc-700">
+        No hay publicaciones validas configuradas. Agrega URLs reales de posts o reels en <code>content/social/instagram.md</code>.
+      </div>
+    )
+  }
+</section>

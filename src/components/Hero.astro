@@ -1,0 +1,41 @@
+---
+type Props = {
+  title: string;
+  text: string;
+  eyebrow?: string;
+  backgroundImage?: string;
+  primaryCtaText?: string;
+  primaryCtaHref?: string;
+  secondaryCtaText?: string;
+  secondaryCtaHref?: string;
+};
+
+const {
+  title,
+  text,
+  eyebrow = "Organizacion social transfeminista",
+  backgroundImage = "",
+  primaryCtaText = "Conoce nuestro trabajo",
+  primaryCtaHref = "/quienes-somos",
+  secondaryCtaText = "Apoyar con donacion",
+  secondaryCtaHref = "/donaciones",
+} = Astro.props;
+---
+
+<section
+  class="relative py-20 sm:py-24"
+  style={backgroundImage ? `background-image:url('${backgroundImage}');background-size:cover;background-position:center;` : undefined}
+>
+  <div class:list={["absolute inset-0", backgroundImage ? "hero-overlay" : "bg-gradient-to-r from-zinc-900 to-zinc-700"]}></div>
+  <div class="container-site relative z-10">
+    <p class="mb-4 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white ring-1 ring-white/20">
+      {eyebrow}
+    </p>
+    <h1 class="font-display max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-6xl">{title}</h1>
+    <p class="mt-5 max-w-2xl text-lg text-zinc-100">{text}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="inline-flex items-center justify-center rounded-md bg-white px-4 py-2 font-semibold text-zinc-900 transition hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900" href={primaryCtaHref}>{primaryCtaText}</a>
+      <a class="inline-flex items-center justify-center rounded-md border border-white/70 px-4 py-2 font-semibold text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900" href={secondaryCtaHref}>{secondaryCtaText}</a>
+    </div>
+  </div>
+</section>

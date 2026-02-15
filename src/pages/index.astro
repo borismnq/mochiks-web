@@ -1,0 +1,83 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionBlock from "../components/SectionBlock.astro";
+import ImpactBackgrounds from "../components/ImpactBackgrounds.astro";
+import InstagramFeed from "../components/InstagramFeed.astro";
+import { getEvents, getImpactBackgrounds, getInstagramPosts, getPageBySlug } from "../lib/content";
+
+const page = getPageBySlug("inicio");
+const events = getEvents().slice(0, 3);
+const instagramPosts = getInstagramPosts();
+const impactBackgrounds = getImpactBackgrounds();
+const Content = page?.Content as any;
+---
+
+<BaseLayout title="Moshikas Diversas | Inicio" description={page?.description}>
+  <Hero
+    title="Libertad de los territorios y de los cuerpos"
+    text="Somos una organizacion social fundada en 2018 en Chiclayo, Peru. Trabajamos desde una postura transfeminista por vidas dignas, libres de violencias y con justicia social."
+    eyebrow="Comunidad transfeminista desde Chiclayo"
+    backgroundImage={impactBackgrounds[0]}
+    primaryCtaText="Conoce quienes somos"
+    primaryCtaHref="/quienes-somos"
+    secondaryCtaText="Sumate con una donacion"
+    secondaryCtaHref="/donaciones"
+  />
+
+  <section class="container-site page-shell">
+    <div class="grid gap-6 md:grid-cols-3">
+      <SectionBlock
+        heading="Territorio"
+        text="Defendemos comunidades vivas, memoria y autonomia frente a la desigualdad."
+        href="/territorios-y-cuerpos"
+        ctaText="Ver enfoque"
+      />
+      <SectionBlock
+        heading="Cuerpos"
+        text="Promovemos el derecho a existir con dignidad, sin discriminacion y sin violencia."
+        href="/territorios-y-cuerpos"
+        ctaText="Leer mas"
+      />
+      <SectionBlock
+        heading="Organizacion"
+        text="Articulamos redes locales con perspectiva transfeminista para generar cambios reales."
+        href="/eventos"
+        ctaText="Ver actividades"
+      />
+    </div>
+  </section>
+
+  <ImpactBackgrounds backgrounds={impactBackgrounds} />
+
+  <section class="container-site page-shell">
+    <p class="eyebrow">Agenda</p>
+    <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">Proximas actividades</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      {
+        events.map((event) => (
+          <article class="card-elevated">
+            <p class="text-sm font-semibold uppercase tracking-[0.14em] text-lgbtNaranja">{event.date}</p>
+            <h3 class="font-display mt-2 text-xl font-semibold">{event.title}</h3>
+            <p class="mt-2 text-zinc-700">{event.summary}</p>
+            <p class="mt-3 text-sm text-zinc-600">{event.location}</p>
+          </article>
+        ))
+      }
+    </div>
+    <a class="btn-secondary mt-6" href="/eventos">Ver todos los eventos</a>
+  </section>
+
+  <InstagramFeed posts={instagramPosts} />
+
+  {
+    Content ? (
+      <section class="container-site page-shell">
+        <p class="eyebrow">Nuestra vision</p>
+        <div class="content-prose max-w-none">
+        <Content />
+        </div>
+      </section>
+    ) : null
+  }
+</BaseLayout>

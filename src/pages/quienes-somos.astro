@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { getPageBySlug } from "../lib/content";
+
+const page = getPageBySlug("quienes-somos");
+const Content = page?.Content as any;
+---
+
+<BaseLayout title="Moshikas Diversas | Quienes somos" description={page?.description}>
+  <section class="container-site page-shell">
+    <PageIntro
+      eyebrow="Organizacion social"
+      title={page?.title ?? "Quienes somos"}
+      text="Fundada en 2018 en Chiclayo, Moshikas Diversas impulsa accion comunitaria con enfoque transfeminista."
+    />
+    <div class="content-prose">
+      {Content ? <Content /> : <p>Contenido en construccion.</p>}
+    </div>
+  </section>
+</BaseLayout>

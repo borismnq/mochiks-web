@@ -1,0 +1,80 @@
+---
+import "../styles/global.css";
+
+type Props = {
+  title: string;
+  description?: string;
+};
+
+const { title, description = "Moshikas Diversas - organizacion social transfeminista en Chiclayo, Peru." } =
+  Astro.props;
+
+const navItems = [
+  { href: "/", label: "Inicio" },
+  { href: "/quienes-somos", label: "Quienes somos" },
+  { href: "/territorios-y-cuerpos", label: "Territorios y cuerpos" },
+  { href: "/eventos", label: "Eventos" },
+  { href: "/donaciones", label: "Donaciones" },
+  { href: "/contacto", label: "Contacto" },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="min-h-screen">
+    <div class="rainbow-top h-1 w-full"></div>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-white focus:px-3 focus:py-2">
+      Saltar al contenido
+    </a>
+    <header class="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/95 backdrop-blur">
+      <div class="container-site flex flex-col gap-4 py-4 md:flex-row md:items-center md:justify-between">
+        <a href="/" class="font-display text-lg font-bold tracking-tight">Moshikas Diversas</a>
+        <nav aria-label="Navegacion principal">
+          <ul class="flex flex-wrap gap-4 text-sm font-medium">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a href={item.href} class="hover:text-lgbtVioleta focus:outline-none focus-visible:ring-2 focus-visible:ring-lgbtVioleta">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="mt-16 border-t border-zinc-200 bg-zinc-50 py-8">
+      <div class="container-site flex flex-col gap-2 text-sm text-zinc-700">
+        <p>Fundada en 2018, Chiclayo - Peru.</p>
+        <p>Moshikas Diversas lucha por la libertad de los territorios y de los cuerpos, desde una mirada transfeminista.</p>
+        <p>
+          Instagram:
+          <a class="underline hover:text-lgbtVioleta" href="https://www.instagram.com/moshikas.diversas/?hl=es" target="_blank" rel="noreferrer">
+            @moshikas.diversas
+          </a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import { getEvents } from "../../lib/content";
+
+const events = getEvents();
+---
+
+<BaseLayout title="Moshikas Diversas | Eventos" description="Actividades, encuentros y jornadas comunitarias de Moshikas Diversas.">
+  <section class="container-site page-shell">
+    <PageIntro
+      eyebrow="Agenda comunitaria"
+      title="Eventos y actividades"
+      text="Encuentros, formacion politica y acciones culturales que fortalecen el trabajo territorial."
+    />
+    <div class="section-gap grid gap-6 md:grid-cols-2">
+      {
+        events.map((event) => {
+          const EventContent = event.Content as any;
+          return (
+            <article class="card-elevated">
+              <p class="text-sm font-semibold uppercase tracking-[0.14em] text-lgbtNaranja">{event.date}</p>
+              <h2 class="font-display mt-2 text-2xl font-bold">{event.title}</h2>
+              <p class="mt-1 text-sm text-zinc-600">{event.location}</p>
+              <p class="mt-3 text-zinc-700">{event.summary}</p>
+              <div class="prose prose-zinc mt-4 max-w-none prose-headings:font-display">
+                <EventContent />
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>

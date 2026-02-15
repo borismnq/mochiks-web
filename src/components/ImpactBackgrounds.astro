@@ -1,0 +1,41 @@
+---
+type Props = {
+  backgrounds: string[];
+};
+
+const { backgrounds } = Astro.props;
+
+const labels = [
+  "Territorio en resistencia",
+  "Cuerpos libres y dignos",
+  "Comunidad organizada",
+];
+---
+
+<section class="container-site py-12">
+  <div class="mb-6">
+    <h2 class="font-display text-3xl font-bold tracking-tight">Imagenes que movilizan</h2>
+    <p class="mt-2 max-w-3xl text-zinc-700">
+      Fondos inspirados en publicaciones de la comunidad. Puedes cargar fotos propias o enlaces directos de imagen para reforzar el mensaje visual.
+    </p>
+  </div>
+
+  {
+    backgrounds.length ? (
+      <div class="grid gap-5 md:grid-cols-3">
+        {backgrounds.slice(0, 3).map((image, index) => (
+          <article class="impact-panel" style={`background-image:url('${image}');`}>
+            <div class="impact-panel-content">
+              <p class="text-sm uppercase tracking-[0.16em] text-zinc-100">Moshikas Diversas</p>
+              <h3 class="font-display mt-1 text-2xl font-bold">{labels[index] ?? "Fuerza colectiva"}</h3>
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="rounded-xl border border-dashed border-zinc-300 bg-zinc-50 p-6 text-zinc-700">
+        Aun no hay fondos configurados. Agrega URLs directas de imagen o rutas locales en <code>content/social/fondos.md</code>.
+      </div>
+    )
+  }
+</section>

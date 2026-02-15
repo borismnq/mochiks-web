@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+---
+
+<BaseLayout title="Moshikas Diversas | Contacto" description="Escribenos para voluntariado, articulacion comunitaria o prensa.">
+  <section class="container-site page-shell">
+    <PageIntro
+      eyebrow="Redes y articulaciones"
+      title="Contacto"
+      text="Si quieres coordinar actividades, sumarte al voluntariado o proponer una alianza, escribenos por este formulario."
+    />
+
+    <form id="contact-form" class="card-elevated section-gap max-w-2xl space-y-4" method="post">
+      <div>
+        <label for="nombre" class="mb-1 block text-sm font-medium text-zinc-800">Nombre</label>
+        <input id="nombre" name="nombre" required class="input-field" />
+      </div>
+      <div>
+        <label for="email" class="mb-1 block text-sm font-medium text-zinc-800">Correo electronico</label>
+        <input id="email" type="email" name="email" required class="input-field" />
+      </div>
+      <div>
+        <label for="mensaje" class="mb-1 block text-sm font-medium text-zinc-800">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5" required class="input-field"></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Enviar mensaje</button>
+      <p id="contact-status" class="text-sm text-zinc-700" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <script>
+    const form = document.querySelector("#contact-form");
+    const statusEl = document.querySelector("#contact-status");
+
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!(form instanceof HTMLFormElement) || !(statusEl instanceof HTMLElement)) return;
+
+      statusEl.textContent = "Enviando...";
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch("/api/contact", { method: "POST", body: formData });
+        const result = await response.json();
+
+        if (!response.ok) {
+          statusEl.textContent = result.message ?? "No se pudo enviar el mensaje.";
+          return;
+        }
+
+        form.reset();
+        statusEl.textContent = "Gracias. Tu mensaje fue enviado correctamente.";
+      } catch {
+        statusEl.textContent = "Ocurrio un error de red. Intenta nuevamente.";
+      }
+    });
+  </script>
+</BaseLayout>

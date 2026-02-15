@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-white text-tinta antialiased;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.container-site {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+.page-shell {
+  @apply py-12 sm:py-14;
+}
+
+.page-intro {
+  @apply max-w-3xl;
+}
+
+.eyebrow {
+  @apply mb-3 inline-flex rounded-full border border-lgbtVioleta/30 bg-lgbtVioleta/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-lgbtVioleta;
+}
+
+.page-title {
+  @apply font-display text-4xl font-bold tracking-tight text-tinta sm:text-5xl;
+}
+
+.page-subtitle {
+  @apply mt-4 text-lg text-zinc-700;
+}
+
+.section-gap {
+  @apply mt-8;
+}
+
+.card-elevated {
+  @apply rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md;
+}
+
+.content-prose {
+  @apply prose prose-zinc mt-8 max-w-3xl prose-headings:font-display prose-headings:tracking-tight prose-a:text-lgbtVioleta;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-md bg-tinta px-4 py-2 font-semibold text-white transition hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-700 focus-visible:ring-offset-2;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-md border border-tinta px-4 py-2 font-semibold text-tinta transition hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-700 focus-visible:ring-offset-2;
+}
+
+.input-field {
+  @apply w-full rounded-md border border-zinc-300 px-3 py-2 transition focus:border-lgbtVioleta focus:outline-none focus:ring-2 focus:ring-lgbtVioleta/30;
+}
+
+.instagram-grid {
+  @apply grid gap-4 md:grid-cols-2 xl:grid-cols-3;
+}
+
+.instagram-embed {
+  @apply w-full rounded-lg border border-zinc-200 bg-white;
+  min-height: 520px;
+}
+
+.rainbow-top {
+  background: linear-gradient(
+    90deg,
+    #e40303 0%,
+    #ff8c00 18%,
+    #ffed00 36%,
+    #008026 54%,
+    #004dff 72%,
+    #750787 90%
+  );
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(120deg, rgba(24, 24, 27, 0.88) 0%, rgba(24, 24, 27, 0.4) 55%, rgba(24, 24, 27, 0.2) 100%),
+    linear-gradient(90deg, rgba(228, 3, 3, 0.2), rgba(0, 77, 255, 0.22));
+}
+
+.impact-panel {
+  @apply relative overflow-hidden rounded-2xl border border-zinc-200;
+  min-height: 20rem;
+  background-position: center;
+  background-size: cover;
+}
+
+.impact-panel::before {
+  content: "";
+  @apply absolute inset-0;
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.05) 5%, rgba(24, 24, 27, 0.85) 100%);
+}
+
+.impact-panel-content {
+  @apply absolute inset-x-0 bottom-0 z-10 p-6 text-white;
+}
